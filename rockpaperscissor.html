@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rock Paper Scissors</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+h1{
+    margin-top:40px;
+}
+
+.container{
+    margin-top:30px;
+}
+
+button{
+    font-size:18px;
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:#3498db;
+    color:white;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+#result{
+    font-size:24px;
+    margin-top:30px;
+    font-weight:bold;
+}
+
+.score{
+    margin-top:20px;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Rock Paper Scissors</h1>
+
+<div class="container">
+    <button onclick="playGame('rock')">🪨 Rock</button>
+    <button onclick="playGame('paper')">📄 Paper</button>
+    <button onclick="playGame('scissors')">✂️ Scissors</button>
+</div>
+
+<div id="choices"></div>
+
+<div id="result"></div>
+
+<div class="score">
+    Player Score: <span id="playerScore">0</span> |
+    Computer Score: <span id="computerScore">0</span>
+</div>
+<div id = "resetBtn">
+    <button onclick = "resetGame()">Reset Game</button>
+</div>
+
+<script>
+
+let playerScore = 0
+let computerScore = 0
+
+function playGame(playerChoice){
+
+    const choices = ["rock","paper","scissors"]
+    const computerChoice = choices[Math.floor(Math.random()*3)]
+
+    document.getElementById("choices").innerHTML =
+        "You chose: " + playerChoice +
+        " | Computer chose: " + computerChoice
+
+    let result = ""
+
+    if(playerChoice === computerChoice){
+        result = "It's a tie!"
+    }
+
+    else if(
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+    ){
+        result = "You win!"
+        playerScore++
+    }
+
+    else{
+        result = "Computer wins!"
+        computerScore++
+    }
+
+    document.getElementById("result").innerText = result
+
+    document.getElementById("playerScore").innerText = playerScore
+    document.getElementById("computerScore").innerText = computerScore
+
+    
+}
+function resetGame(){
+    playerScore = 0
+    computerScore = 0
+    document.getElementById("choices").innerHTML = ""
+    document.getElementById("result").innerHTML = ""
+    document.getElementById("playerScore").innerText = playerScore
+    document.getElementById("computerScore").innerText = computerScore
+}
+
+</script>
+
+</body>
+</html>
